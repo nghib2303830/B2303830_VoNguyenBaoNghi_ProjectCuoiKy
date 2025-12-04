@@ -3,135 +3,98 @@
 </style>
 
 <template>
-  <div class="form-container mx-auto">
-    <h1 class="text-center">Đăng ký</h1>
-    <Form
-      @submit="submitRegister"
-      :validation-schema="RegisterFormSchema"
-      class="login-form mx-auto"
-    >
-      <div class="d-flex justify-content-between gap-3">
-        <div class="mb-3 w-100">
-          <label for="holot" class="form-label fw-bold">Họ</label>
-          <Field
-            id="holot"
-            name="HoLot"
-            type="text"
-            class="form-control"
-            placeholder="Nhập họ"
-          />
-          <ErrorMessage name="HoLot" class="text-danger" />
+  <div class="login-wrapper d-flex align-items-center justify-content-center py-5">
+    <div class="form-container">
+      <div class="card login-card shadow-lg border-0">
+        <div class="card-body p-5">
+
+          <div class="text-center mb-4">
+            <h1 class="fw-bold title-theme">ĐĂNG KÝ TÀI KHOẢN</h1>
+            <p class="small title-theme">Tạo tài khoản để tham gia cùng chúng tôi</p>
+          </div>
+
+          <Form @submit="submitRegister" :validation-schema="RegisterFormSchema" class="login-form">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="holot" class="form-label fw-semibold title-theme">Họ</label>
+                <Field id="holot" name="HoLot" type="text" class="form-control custom-input" placeholder="Nhập họ" />
+                <ErrorMessage name="HoLot" class="text-danger small mt-1 d-block" />
+              </div>
+              <div class="col-md-6">
+                <label for="ten" class="form-label fw-semibold title-theme">Tên</label>
+                <Field id="ten" name="Ten" type="text" class="form-control custom-input" placeholder="Nhập tên" />
+                <ErrorMessage name="Ten" class="text-danger small mt-1 d-block" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="username" class="form-label fw-semibold title-theme">Tên đăng nhập</label>
+              <Field id="username" name="Username" type="text" class="form-control custom-input"
+                placeholder="Nhập tên đăng nhập" />
+              <ErrorMessage name="Username" class="text-danger small mt-1 d-block" />
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="password" class="form-label fw-semibold title-theme">Mật khẩu</label>
+                <Field id="password" name="Password" type="password" class="form-control custom-input"
+                  placeholder="Nhập mật khẩu" />
+                <ErrorMessage name="Password" class="text-danger small mt-1 d-block" />
+              </div>
+              <div class="col-md-6">
+                <label for="password-confirm" class="form-label fw-semibold title-theme">Nhập lại mật khẩu</label>
+                <Field id="password-confirm" name="PasswordConfirm" type="password" class="form-control custom-input"
+                  placeholder="Nhập lại mật khẩu" />
+                <ErrorMessage name="PasswordConfirm" class="text-danger small mt-1 d-block" />
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="ngaysinh" class="form-label fw-semibold title-theme">Ngày sinh</label>
+                <Field id="ngaysinh" name="NgaySinh" type="date" class="form-control custom-input date-input" />
+                <ErrorMessage name="NgaySinh" class="text-danger small mt-1 d-block" />
+              </div>
+              <div class="col-md-6">
+                <label for="gioitinh" class="form-label fw-semibold title-theme">Giới tính</label>
+                <Field as="select" id="gioitinh" name="GioiTinh" class="form-control form-select custom-input">
+                  <option value="" disabled>Chọn giới tính</option>
+                  <option value="Nam">Nam</option>
+                  <option value="Nữ">Nữ</option>
+                </Field>
+                <ErrorMessage name="GioiTinh" class="text-danger small mt-1 d-block" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="sdt" class="form-label fw-semibold title-theme">Số điện thoại</label>
+              <Field id="sdt" name="SoDienThoai" type="text" class="form-control custom-input"
+                placeholder="Nhập số điện thoại" />
+              <ErrorMessage name="SoDienThoai" class="text-danger small mt-1 d-block" />
+            </div>
+
+            <div class="mb-4">
+              <label for="diachi" class="form-label fw-semibold title-theme">Địa chỉ</label>
+              <Field id="diachi" name="DiaChi" type="text" class="form-control custom-input"
+                placeholder="Nhập địa chỉ" />
+              <ErrorMessage name="DiaChi" class="text-danger small mt-1 d-block" />
+            </div>
+
+            <button type="submit" class="btn btn-theme w-100 py-2 fw-bold fs-5 shadow-sm">
+              Đăng ký
+            </button>
+          </Form>
+
+          <div class="text-center mt-4">
+            <div class="text-theme-dark">
+              Bạn đã có tài khoản?
+              <router-link to="/login" class="link-theme fw-bold text-decoration-none ms-1">
+                Đăng nhập ngay!
+              </router-link>
+            </div>
+          </div>
+
         </div>
-        <div class="mb-3 w-100">
-          <label for="ten" class="form-label fw-bold">Tên</label>
-          <Field
-            id="ten"
-            name="Ten"
-            type="text"
-            class="form-control"
-            placeholder="Nhập tên"
-          />
-          <ErrorMessage name="Ten" class="text-danger" />
-        </div>
-      </div>
-      <div class="mb-3">
-        <label for="username" class="form-label fw-bold">Tên đăng nhập</label>
-        <Field
-          id="username"
-          name="Username"
-          type="text"
-          class="form-control"
-          placeholder="Nhập tên đăng nhập"
-        />
-        <ErrorMessage name="Username" class="text-danger" />
-      </div>
-
-      <div class="mb-3">
-        <label for="password" class="form-label fw-bold">Mật khẩu</label>
-        <Field
-          id="password"
-          name="Password"
-          type="password"
-          class="form-control"
-          placeholder="Nhập mật khẩu"
-        />
-        <ErrorMessage name="Password" class="text-danger" />
-      </div>
-
-      <div class="mb-3">
-        <label for="password-confirm" class="form-label fw-bold"
-          >Nhập lại mật khẩu</label
-        >
-        <Field
-          id="password-confirm"
-          name="PasswordConfirm"
-          type="password"
-          class="form-control"
-          placeholder="Nhập lại mật khẩu"
-        />
-        <ErrorMessage name="PasswordConfirm" class="text-danger" />
-      </div>
-
-      <div class="d-flex justify-content-between gap-3">
-        <div class="mb-3 w-100">
-          <label for="ngaysinh" class="form-label fw-bold">Ngày Sinh</label>
-          <Field
-            id="ngaysinh"
-            name="NgaySinh"
-            type="date"
-            class="form-control"
-            placeholder=""
-          />
-          <ErrorMessage name="NgaySinh" class="text-danger" />
-        </div>
-        <div class="mb-3 w-100">
-          <label for="gioitinh" class="form-label fw-bold">Giới tính</label>
-          <Field
-            as="select"
-            id="gioitinh"
-            name="GioiTinh"
-            class="form-control form-select"
-            placeholder="Giới tính"
-          >
-            <option value="" disabled>Chọn giới tính</option>
-            <option value="Nam">Nam</option>
-            <option value="Nữ">Nữ</option>
-          </Field>
-          <ErrorMessage name="GioiTinh" class="text-danger" />
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <label for="sdt" class="form-label fw-bold">Số điện thoại</label>
-        <Field
-          id="sdt"
-          name="SoDienThoai"
-          type="text"
-          class="form-control"
-          placeholder="Nhập số điện thoại"
-        />
-        <ErrorMessage name="SoDienThoai" class="text-danger" />
-      </div>
-
-      <div class="mb-3">
-        <label for="diachi" class="form-label fw-bold">Địa chỉ</label>
-        <Field
-          id="diachi"
-          name="DiaChi"
-          type="text"
-          class="form-control"
-          placeholder="Nhập Địa chỉ"
-        />
-        <ErrorMessage name="DiaChi" class="text-danger" />
-      </div>
-
-      <button type="submit" class="btn btn-primary w-100">Đăng ký</button>
-    </Form>
-
-    <div class="text-center">
-      <div class="mt-3 p-0 text-muted">
-        Bạn đã có tài khoản?
-        <router-link to="/login">Đăng nhập ngay!</router-link>
       </div>
     </div>
   </div>

@@ -1,3 +1,8 @@
+.form-container {
+  width: 100%;
+  padding: 0 15px;
+}
+
 .date-input::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0.6;
@@ -15,3 +20,82 @@
     }
 }
 
+.login-wrapper {
+  background-color: #fff0f3;
+  min-height: 100vh;
+}
+
+.login-card {
+  background-color: #fff6f8;
+  border-radius: 20px;
+}
+
+.title-theme {
+  color: #be3c63;
+}
+
+.text-theme-dark {
+  color: #471f28;
+}
+
+.bg-light-theme {
+  background-color: rgba(204, 98, 130, 0.15);
+}
+
+.text-theme {
+  color: #CC6282;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.custom-input {
+  background-color: #ffffff;
+  border: 2px solid #e4bac1;
+  border-radius: 12px;
+  padding: 12px 15px;
+  color: #471f28;
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+  border-color: #CC6282;
+  box-shadow: 0 0 0 0.25rem rgba(204, 98, 130, 0.25);
+  background-color: #fff;
+}
+
+.custom-input::placeholder {
+  color: #bfafb3;
+  font-size: 0.95rem;
+}
+
+.btn-theme {
+  background-color: #be3c63;
+  border: none;
+  border-radius: 12px;
+  color: #fff6f8;
+  transition: all 0.3s ease;
+}
+
+.btn-theme:hover {
+  background-color: #a32a4f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(190, 60, 99, 0.3);
+}
+
+.link-theme {
+  color: #CC6282;
+  transition: color 0.2s;
+}
+.link-theme:hover {
+  color: #be3c63;
+}
+
+.link-theme-secondary {
+  color: #6c5a60;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.link-theme-secondary:hover {
+  color: #471f28;
+  text-decoration: underline !important;
+}

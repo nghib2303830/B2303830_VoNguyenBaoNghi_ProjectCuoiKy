@@ -3,57 +3,65 @@
 </style>
 
 <template>
-  <div class="form-container mx-auto">
-    <h1 class="text-center">Đăng nhập</h1>
-    <p class="text-center text-secondary fw-bold fs-4">-{{ role }}-</p>
-    <Form
-      @submit="submitLogin"
-      :validation-schema="LoginFormSchema"
-      class="login-form mx-auto"
-    >
-      <div class="mb-3">
-        <label for="username" class="form-label fw-bold">Tên đăng nhập</label>
-        <Field
-          id="username"
-          name="Username"
-          type="text"
-          class="form-control"
-          placeholder="Nhập tên đăng nhập"
-        />
-        <ErrorMessage name="Username" class="text-danger" />
-      </div>
+  <div class="login-wrapper d-flex align-items-center justify-content-center py-5">
+    <div class="form-container">
+      <div class="card login-card shadow-lg border-0">
+        <div class="card-body p-5">
 
-      <div class="mb-3">
-        <label for="password" class="form-label fw-bold">Mật khẩu</label>
-        <Field
-          id="password"
-          name="Password"
-          type="password"
-          class="form-control"
-          placeholder="Nhập mật khẩu"
-        />
-        <ErrorMessage name="Password" class="text-danger" />
-      </div>
-      <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
-    </Form>
+          <div class="text-center mb-4">
+            <h1 class="fw-bold title-theme">ĐĂNG NHẬP</h1>
+            <span class="badge rounded-pill bg-light-theme text-theme px-3 py-2 mt-2">
+              {{ role === 'Người dùng' ? 'Độc giả' : 'Nhân viên' }}
+            </span>
+          </div>
 
-    <div class="text-center" v-if="role === 'Người dùng'">
-      <div class="mt-3 p-0 text-muted">
-        Bạn chưa có tài khoản?
-        <router-link to="/register">Đăng ký ngay! </router-link>
+          <Form @submit="submitLogin" :validation-schema="LoginFormSchema" class="login-form">
+            <div class="mb-4">
+              <label for="username" class="form-label fw-semibold title-theme">Tên đăng nhập</label>
+              <Field id="username" name="Username" type="text" class="form-control custom-input"
+                placeholder="Nhập tên đăng nhập" />
+              <ErrorMessage name="Username" class="text-danger small mt-1 d-block" />
+            </div>
+
+            <div class="mb-4">
+              <label for="password" class="form-label fw-semibold title-theme">Mật khẩu</label>
+              <Field id="password" name="Password" type="password" class="form-control custom-input"
+                placeholder="Nhập mật khẩu" />
+              <ErrorMessage name="Password" class="text-danger small mt-1 d-block" />
+            </div>
+
+            <button type="submit" class="btn btn-theme w-100 py-2 fw-bold fs-5 shadow-sm">
+              Đăng nhập
+            </button>
+          </Form>
+
+          <hr class="my-4 text-muted opacity-25">
+
+          <div class="text-center" v-if="role === 'Người dùng'">
+            <div class="mb-2 text-theme-dark">
+              Bạn chưa có tài khoản?
+              <router-link to="/register" class="link-theme fw-bold text-decoration-none">
+                Đăng ký ngay!
+              </router-link>
+            </div>
+            <div class="text-muted small">
+              <button class="btn btn-link link-theme-secondary p-0 text-decoration-none small" @click="switchToStaff">
+                <i class="fas fa-user-shield me-1"></i>Đăng nhập với tư cách Nhân viên
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center" v-else>
+            <div class="text-theme-dark">
+              Bạn là Độc giả?
+              <button class="btn btn-link link-theme-secondary p-0 ms-1 text-decoration-none" @click="switchToUser">
+                <i class="fas fa-book-reader me-1"></i>Đăng nhập với tư cách Độc giả
+              </button>
+            </div>
+          </div>
+
+        </div>
       </div>
-      <div class="mt-2 text-muted">
-        Bạn là nhân viên?
-        <button class="btn btn-link p-0 ms-2 small" @click="switchToStaff">
-          <i class="fas fa-user-tie"></i>Đăng nhập bằng tư cách nhân viên
-        </button>
-      </div>
-    </div>
-    <div class="mt-3 text-center" v-else>
-      Bạn là người dùng?
-      <button class="btn btn-link p-0 ms-2" @click="switchToUser">
-        <i class="fas fa-user-tie"></i>Đăng nhập với tư cách người dùng
-      </button>
     </div>
   </div>
 </template>
