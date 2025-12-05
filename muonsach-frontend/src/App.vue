@@ -4,7 +4,7 @@
 
 <template>
   <AppHeader></AppHeader>
-  <router-view class="mt-3" v-slot="{ Component }">
+  <router-view class="pt-3 home-wrapper" v-slot="{ Component }">
     <transition name="fade" mode="out-in">
       <component :is="Component" />
     </transition>

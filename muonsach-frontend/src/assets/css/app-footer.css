@@ -13,7 +13,7 @@
 }
 
 .student-card {
-  background-color: rgba(255, 255, 255, 0.1); /* Hiệu ứng kính mờ nhẹ */
+  background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(228, 186, 193, 0.3);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }

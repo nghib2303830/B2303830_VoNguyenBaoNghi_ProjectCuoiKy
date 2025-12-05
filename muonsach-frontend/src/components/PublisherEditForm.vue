@@ -1,48 +1,24 @@
 <template>
   <div class="p-3">
-    <Form
-      class="mx-auto form-container"
-      :validation-schema="publisherFormSchema"
-      :initial-values="localPublisher"
-      @submit="saveChanges"
-    >
+    <Form class="mx-auto form-container" :validation-schema="publisherFormSchema" :initial-values="localPublisher"
+      @submit="saveChanges">
       <div class="mb-3">
-        <label for="TenNXB" class="form-label small fw-bold text-secondary"
-          >Tên Nhà Xuất Bản</label
-        >
-        <Field
-          id="TenNXB"
-          name="TenNXB"
-          type="text"
-          class="form-control"
-          placeholder="Nhập tên nhà xuất bản"
-        />
+        <label for="TenNXB" class="form-label small fw-bold text-secondary">Tên Nhà Xuất Bản</label>
+        <Field id="TenNXB" name="TenNXB" type="text" class="form-control" placeholder="Nhập tên nhà xuất bản" />
         <ErrorMessage name="TenNXB" class="text-danger small" />
       </div>
 
       <div class="mb-3">
-        <label for="DiaChi" class="form-label small fw-bold text-secondary"
-          >Địa Chỉ</label
-        >
-        <Field
-          id="DiaChi"
-          name="DiaChi"
-          type="text"
-          class="form-control"
-          placeholder="Nhập địa chỉ"
-        />
+        <label for="DiaChi" class="form-label small fw-bold text-secondary">Địa Chỉ</label>
+        <Field id="DiaChi" name="DiaChi" type="text" class="form-control" placeholder="Nhập địa chỉ" />
         <ErrorMessage name="DiaChi" class="text-danger small" />
       </div>
 
       <div class="d-flex justify-content-end gap-2 mt-4">
-        <button
-          type="button"
-          class="btn btn-secondary px-4"
-          @click="cancelEdit"
-        >
+        <button type="button" class="btn btn-secondary px-4 btn-theme-2" @click="cancelEdit">
           Hủy bỏ
         </button>
-        <button type="submit" class="btn btn-primary fw-bold px-4">
+        <button type="submit" class="btn bg-light-theme fw-bold px-4 btn-theme">
           <i class="fas fa-save me-1"></i> Lưu lại
         </button>
       </div>

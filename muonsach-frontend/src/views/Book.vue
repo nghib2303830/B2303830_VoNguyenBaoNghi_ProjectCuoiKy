@@ -1,25 +1,16 @@
-<style scoped></style>
-
 <template>
   <div class="page">
     <BookList ref="bookListComponent" @select-book="handleSelectBook">
       <template #actions="{ book }">
-        <button
-          class="btn btn-primary fw-bold px-4"
-          :disabled="book.SoQuyen === 0"
-          @click="openBorrowModal(book)"
-        >
-          <i class="fa-solid fa-book-bookmark me-1"></i>Mượn ngay
+        <button class="btn theme-btn fw-bold px-4 theme-text" :disabled="book.SoQuyen === 0"
+          @click="openBorrowModal(book)">
+          Đăng ký mượn
         </button>
       </template>
     </BookList>
 
-    <BorrowBookModal
-      v-if="showBorrowModal"
-      :book="selectedBorrowBook"
-      @close="showBorrowModal = false"
-      @confirm="handleConfirmBorrow"
-    ></BorrowBookModal>
+    <BorrowBookModal v-if="showBorrowModal" :book="selectedBorrowBook" @close="showBorrowModal = false"
+      @confirm="handleConfirmBorrow"></BorrowBookModal>
   </div>
 </template>
 
@@ -66,3 +57,13 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.theme-btn {
+  background-color: #471f28;
+}
+
+.theme-text {
+  color: #fff6f8;
+}
+</style>

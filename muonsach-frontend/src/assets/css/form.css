@@ -82,6 +82,13 @@
   box-shadow: 0 4px 12px rgba(190, 60, 99, 0.3);
 }
 
+.btn-theme-2 {
+  border: none;
+  border-radius: 12px;
+  color: #fff6f8;
+  transition: all 0.3s ease;
+}
+
 .link-theme {
   color: #CC6282;
   transition: color 0.2s;

@@ -1,112 +1,89 @@
 <template>
-  <div
-    class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column"
-  >
-    <div class="row mb-4 align-items-center">
+  <div class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column theme-bg">
+
+    <div class="row mb-4 align-items-center header-section">
       <div class="col-md-6">
-        <h2 class="text-primary fw-bold">
+        <h2 class="theme-text-accent fw-bold mb-0">
           <i class="fas fa-users me-2"></i>Danh sách độc giả
         </h2>
       </div>
-      <div class="col-md-6">
-        <SearchField
-          :placeHolder="searchPlaceholder"
-          @update:search-query="updateSearchQuery"
-          @refresh="getAllReaders"
-        ></SearchField>
+      <div class="col-md-6 mt-3 mt-md-0">
+        <div class="search-wrapper">
+          <SearchField :placeHolder="searchPlaceholder" @update:search-query="updateSearchQuery"
+            @refresh="getAllReaders"></SearchField>
+        </div>
       </div>
     </div>
 
-    <div v-if="loading" class="text-center py-5">
-      <div class="spinner-border text-primary" role="status"></div>
-      <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+    <div v-if="loading" class="text-center py-5 flex-grow-1 d-flex flex-column justify-content-center">
+      <div class="spinner-border theme-text-accent mx-auto" role="status"></div>
+      <p class="mt-3 theme-text-primary fw-medium">Đang tải dữ liệu độc giả...</p>
     </div>
 
-    <div v-else class="main-layout border rounded shadow-sm bg-white">
-      <div class="list-column d-flex flex-column">
-        <div
-          class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar"
-        >
-          <button
-            v-for="reader in filteredReaders"
-            :key="reader._id"
-            @click="handleSelectReader(reader)"
-            class="list-group-item list-group-item-action py-3 border-bottom"
-            :class="{
-              active: selectedReader && selectedReader._id === reader._id,
-            }"
-          >
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="me-3 overflow-hidden w-100">
-                <div class="d-flex justify-content-between">
-                  <h6 class="mb-1 fw-bold text-truncate">
-                    Tên độc giả: {{ reader.HoLot }} {{ reader.Ten }}
+    <div v-else class="main-layout shadow-sm">
+
+      <div class="list-column d-flex flex-column border-end theme-border">
+        <div class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar">
+          <button v-for="reader in filteredReaders" :key="reader._id" @click="handleSelectReader(reader)"
+            class="list-group-item list-group-item-action py-3 px-4"
+            :class="{ active: selectedReader && selectedReader._id === reader._id }">
+            <div class="d-flex justify-content-between align-items-start">
+
+              <div class="me-3 overflow-hidden flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h6 class="mb-0 fw-bold text-truncate reader-name">
+                    {{ reader.HoLot }} {{ reader.Ten }}
                   </h6>
-                  <small class="text-muted fst-italic"
-                    >@{{ reader.Username }}</small
-                  >
+                  <small class="theme-text-secondary fst-italic ms-2 opacity-75">
+                    @{{ reader.Username }}
+                  </small>
                 </div>
 
-                <div class="small text-muted d-flex flex-column mt-1">
-                  <span
-                    ><i class="fas fa-phone-alt me-1"></i
-                    >{{ reader.SoDienThoai }}</span
-                  >
-                  <span class="text-truncate" style="max-width: 200px">
-                    <i class="fas fa-map-marker-alt me-1"></i
-                    >{{ reader.DiaChi }}
+                <div class="small theme-text-secondary d-flex flex-column gap-1">
+                  <span class="d-flex align-items-center">
+                    <i class="fas fa-phone-alt me-2 opacity-50" style="width: 14px;"></i>
+                    {{ reader.SoDienThoai }}
+                  </span>
+                  <span class="text-truncate d-flex align-items-center">
+                    <i class="fas fa-map-marker-alt me-2 opacity-50" style="width: 14px;"></i>
+                    {{ reader.DiaChi }}
                   </span>
                 </div>
               </div>
-            </div>
-            <div class="mt-2">
-              <span
-                class="badge rounded-pill border fw-normal"
-                :class="
-                  reader.Phai === 'Nam'
-                    ? 'bg-info text-dark bg-opacity-25 border-info'
-                    : 'bg-danger text-danger bg-opacity-10 border-danger'
-                "
-              >
-                {{ reader.Phai }}
-              </span>
+
+              <div class="ms-2">
+                <span class="badge rounded-pill fw-normal shadow-sm gender-badge"
+                  :class="reader.Phai === 'Nam' ? 'badge-male' : 'badge-female'">
+                  <i class="fas small me-1" :class="reader.Phai === 'Nam' ? 'fa-mars' : 'fa-venus'"></i>
+                  {{ reader.Phai }}
+                </span>
+              </div>
+
             </div>
           </button>
 
-          <div
-            v-if="filteredReaders.length === 0"
-            class="text-center mx-auto my-auto p-4"
-          >
-            <i class="fas fa-user-slash fa-3x text-muted mb-3"></i>
+          <div v-if="filteredReaders.length === 0" class="text-center mx-auto my-auto py-5 theme-text-secondary">
+            <i class="fas fa-user-slash fa-3x mb-3 opacity-50"></i>
             <p>Không tìm thấy độc giả nào phù hợp.</p>
           </div>
         </div>
       </div>
 
-      <div
-        class="detail-column border-start"
-        :class="{ 'show-mobile': selectedReader }"
-      >
-        <div v-if="selectedReader" class="h-100 bg-white">
-          <ReaderDetails
-            :reader="selectedReader"
-            @close="handleSelectReader({})"
-            @save="handleUpdateReader"
-          >
+      <div class="detail-column" :class="{ 'show-mobile': selectedReader }">
+        <div v-if="selectedReader" class="h-100 detail-content">
+          <ReaderDetails :reader="selectedReader" @close="handleSelectReader({})" @save="handleUpdateReader">
             <template #actions="{ reader, enableEdit }">
-              <slot
-                name="actions"
-                :reader="reader"
-                :enableEdit="enableEdit"
-              ></slot> </template
-          ></ReaderDetails>
+              <slot name="actions" :reader="reader" :enableEdit="enableEdit"></slot>
+            </template>
+          </ReaderDetails>
         </div>
-        <div
-          v-else
-          class="h-100 d-flex flex-column align-items-center justify-content-center bg-light text-muted"
-        >
-          <i class="fas fa-id-card fa-3x mb-3 opacity-25"></i>
-          <p>Chọn độc giả để xem thông tin chi tiết</p>
+
+        <div v-else
+          class="h-100 d-flex flex-column align-items-center justify-content-center theme-bg-subtle text-muted">
+          <div class="empty-selection-icon mb-3">
+            <i class="fas fa-id-card fa-4x theme-text-light"></i>
+          </div>
+          <p class="theme-text-secondary fw-medium">Chọn độc giả để xem thông tin chi tiết</p>
         </div>
       </div>
     </div>

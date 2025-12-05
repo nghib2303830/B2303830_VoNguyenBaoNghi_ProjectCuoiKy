@@ -1,43 +1,21 @@
 <template>
   <div class="p-3">
-    <Form
-      class="mx-auto form-container"
-      :validation-schema="bookFormSchema"
-      :initial-values="localBook"
-      @submit="saveChanges"
-    >
+    <Form class="mx-auto form-container" :validation-schema="bookFormSchema" :initial-values="localBook"
+      @submit="saveChanges">
       <div class="mb-3">
-        <label for="TenSach" class="form-label small fw-bold text-secondary"
-          >Tên sách</label
-        >
-        <Field
-          id="TenSach"
-          name="TenSach"
-          type="text"
-          class="form-control"
-          placeholder="Nhập tên sách"
-        />
+        <label for="TenSach" class="form-label small fw-bold text-secondary">Tên sách</label>
+        <Field id="TenSach" name="TenSach" type="text" class="form-control" placeholder="Nhập tên sách" />
         <ErrorMessage name="TenSach" class="text-danger small" />
       </div>
 
       <div class="mb-3">
-        <label for="TacGia" class="form-label small fw-bold text-secondary"
-          >Tác giả</label
-        >
-        <Field
-          id="TacGia"
-          name="TacGia"
-          type="text"
-          class="form-control"
-          placeholder="Nhập tên tác giả"
-        />
+        <label for="TacGia" class="form-label small fw-bold text-secondary">Tác giả</label>
+        <Field id="TacGia" name="TacGia" type="text" class="form-control" placeholder="Nhập tên tác giả" />
         <ErrorMessage name="TacGia" class="text-danger small" />
       </div>
 
       <div class="mb-3">
-        <label for="MaNXB" class="form-label small fw-bold text-secondary"
-          >Nhà xuất bản</label
-        >
+        <label for="MaNXB" class="form-label small fw-bold text-secondary">Nhà xuất bản</label>
         <Field name="MaNXB" as="select" class="form-select">
           <option value="" disabled>-- Chọn Nhà Xuất Bản --</option>
           <option v-for="pub in publishers" :key="pub._id" :value="pub._id">
@@ -49,45 +27,28 @@
 
       <div class="row mb-3">
         <div class="col-6">
-          <label
-            for="NamXuatBan"
-            class="form-label small fw-bold text-secondary"
-            >Năm Xuất Bản</label
-          >
-          <Field
-            id="NamXuatBan"
-            name="NamXuatBan"
-            type="number"
-            class="form-control"
-          />
+          <label for="NamXuatBan" class="form-label small fw-bold text-secondary">Năm Xuất Bản</label>
+          <Field id="NamXuatBan" name="NamXuatBan" type="number" class="form-control" />
           <ErrorMessage name="NamXuatBan" class="text-danger small" />
         </div>
         <div class="col-6">
-          <label for="DonGia" class="form-label small fw-bold text-secondary"
-            >Giá tiền sách</label
-          >
+          <label for="DonGia" class="form-label small fw-bold text-secondary">Giá tiền sách</label>
           <Field id="DonGia" name="DonGia" type="number" class="form-control" />
           <ErrorMessage name="DonGia" class="text-danger small" />
         </div>
       </div>
 
       <div class="mb-3">
-        <label for="SoQuyen" class="form-label small fw-bold text-secondary"
-          >Số lượng tồn</label
-        >
+        <label for="SoQuyen" class="form-label small fw-bold text-secondary">Số lượng tồn</label>
         <Field id="SoQuyen" name="SoQuyen" type="number" class="form-control" />
         <ErrorMessage name="SoQuyen" class="text-danger small" />
       </div>
 
       <div class="d-flex justify-content-end gap-2">
-        <button
-          type="button"
-          class="btn btn-secondary px-4"
-          @click="cancelEdit"
-        >
+        <button type="button" class="btn btn-secondary px-4 btn-theme-2" @click="cancelEdit">
           Hủy bỏ
         </button>
-        <button type="submit" class="btn btn-primary fw-bold px-4">
+        <button type="submit" class="btn bg-light-theme fw-bold px-4 btn-theme">
           <i class="fas fa-save me-1"></i> Lưu lại
         </button>
       </div>

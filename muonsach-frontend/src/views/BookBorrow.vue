@@ -1,22 +1,21 @@
 <template>
-  <div class="page container py-4">
-    <h2 class="mb-4 text-success fw-bold">Lịch Sử Mượn Sách</h2>
+  <div>
+    <div class="page container py-4">
+      <h2 class="mb-4 theme-text-2 fw-bold">Lịch Sử Mượn Sách</h2>
 
-    <BookBorrowList :borrows="borrows" @refresh="fetchMyBorrows">
-      <template #actions="{ item }">
-        <button
-          v-if="item.TrangThai === 'Chờ duyệt'"
-          class="btn btn-sm btn-outline-danger rounded-pill px-3"
-          @click="handleCancel(item)"
-        >
-          Hủy yêu cầu
-        </button>
+      <BookBorrowList :borrows="borrows" @refresh="fetchMyBorrows">
+        <template #actions="{ item }">
+          <button v-if="item.TrangThai === 'Chờ duyệt'" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+            @click="handleCancel(item)">
+            Hủy yêu cầu
+          </button>
 
-        <span v-else class="text-success small fw-bold">
-          <i class="fas fa-check-circle me-1"></i>Hoàn tất
-        </span>
-      </template>
-    </BookBorrowList>
+          <span v-else class="text-success small fw-bold">
+            <i class="fas fa-check-circle me-1"></i>Hoàn tất
+          </span>
+        </template>
+      </BookBorrowList>
+    </div>
   </div>
 </template>
 
@@ -64,3 +63,7 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+@import "@/assets/css/book-borrow-list.css";
+</style>

@@ -4,7 +4,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(71, 31, 40, 0.6);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -14,34 +14,56 @@
 
 .modal-content {
     width: 95%;
-    max-width: 550px;
+    max-width: 500px;
+    background-color: #ffffff;
     border: none;
     transition: transform 0.3s ease-out;
 }
 
-.input-group-text {
+.custom-modal {
+    --c-bg-soft: #fff6f8; 
+    --c-border: #e4bac1;     
+    --c-accent: #cc6282;        
+    --c-main: #be3c63;      
+    --c-dark: #471f28;    
+}
+
+.theme-text-heading { color: var(--c-main); }
+.theme-text-dark { color: var(--c-dark); }
+.theme-text-accent { color: var(--c-accent); }
+.theme-text-main { color: var(--c-main); }
+.theme-text-sub { color: #888; }
+.theme-bg-soft { background-color: var(--c-bg-soft); }
+.theme-bg-accent { background-color: var(--c-accent); }
+.theme-border { border: 1px solid var(--c-border); }
+
+.theme-input-group {
+    border: 1px solid var(--c-border);
+    transition: all 0.2s;
+}
+
+.theme-input-group:focus-within {
+    border-color: var(--c-main);
+    box-shadow: 0 0 0 3px rgba(190, 60, 99, 0.15);
+}
+
+.theme-btn-primary {
+    background-color: var(--c-main);
+    color: white;
+    border: none;
+    transition: all 0.2s;
+}
+
+.theme-btn-primary:hover {
+    background-color: #a32d50;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-light {
     background-color: transparent;
 }
-
-.form-control:focus {
-    box-shadow: none;
-    border-color: #dee2e6;
-}
-
-.input-group:focus-within {
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
-    border-radius: 0.375rem;
-}
-
-.input-group:focus-within .form-control,
-.input-group:focus-within .input-group-text {
-    border-color: #86b7fe;
-}
-
-.user-info {
-    transition: background-color 0.2s;
-}
-
-.user-info:hover {
-    background-color: #f8f9fa !important;
+.btn-light:hover {
+    background-color: var(--c-bg-soft);
+    color: var(--c-dark);
 }

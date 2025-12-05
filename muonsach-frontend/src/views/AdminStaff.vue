@@ -1,35 +1,26 @@
 <template>
-  <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h2 class="text-primary fw-bold">Quản Lý Nhân Viên</h2>
-      <router-link class="btn btn-primary" :to="{ name: 'StaffAdd' }">
-        <i class="fas fa-user-plus me-1"></i> Thêm nhân viên
-      </router-link>
-    </div>
+  <div class="home-wrapper">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="theme-text fw-bold">Quản Lý Nhân Viên</h2>
+        <router-link class="btn theme-btn text-white" :to="{ name: 'StaffAdd' }">
+          <i class="fas fa-user-plus me-1"></i> Thêm nhân viên
+        </router-link>
+      </div>
 
-    <StaffList
-      ref="staffListComponent"
-      @select-staff="handleSelectStaff"
-      @request-update="onStaffUpdate"
-      ><template #actions="{ staff, enableEdit }">
-        <div class="d-flex justify-content-end gap-2">
-          <button
-            type="button"
-            class="btn fw-bold px-4 btn-warning"
-            @click="enableEdit()"
-          >
-            <i class="fas fa-edit me-1"></i>Sửa
-          </button>
-          <button
-            type="button"
-            class="btn btn-danger fw-bold px-4"
-            @click="onStaffDelete(staff._id)"
-          >
-            <i class="fas fa-trash me-1"></i>Xóa
-          </button>
-        </div>
-      </template>
-    </StaffList>
+      <StaffList ref="staffListComponent" @select-staff="handleSelectStaff" @request-update="onStaffUpdate"><template
+          #actions="{ staff, enableEdit }">
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn fw-bold px-4 theme-btn text-white" @click="enableEdit()">
+              <i class="fas fa-edit me-1"></i>Sửa
+            </button>
+            <button type="button" class="btn btn-danger fw-bold px-4" @click="onStaffDelete(staff._id)">
+              <i class="fas fa-trash me-1"></i>Xóa
+            </button>
+          </div>
+        </template>
+      </StaffList>
+    </div>
   </div>
 </template>
 
@@ -73,3 +64,7 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+@import "@/assets/css/app.css";
+</style>

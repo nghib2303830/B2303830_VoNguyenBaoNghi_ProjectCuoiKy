@@ -1,67 +1,31 @@
 <template>
   <div class="p-3">
-    <Form
-      class="mx-auto form-container"
-      :validation-schema="formSchema"
-      :initial-values="localStaff"
-      @submit="saveChanges"
-    >
+    <Form class="mx-auto form-container" :validation-schema="formSchema" :initial-values="localStaff"
+      @submit="saveChanges">
       <div class="row mb-3">
         <div class="col-md-6">
-          <label for="Username" class="form-label small fw-bold text-secondary"
-            >Username (Tài khoản)</label
-          >
-          <Field
-            id="Username"
-            name="Username"
-            type="text"
-            class="form-control"
-            placeholder="Nhập tên đăng nhập"
-            :disabled="!!staff._id"
-          />
+          <label for="Username" class="form-label small fw-bold text-secondary">Username (Tài khoản)</label>
+          <Field id="Username" name="Username" type="text" class="form-control" placeholder="Nhập tên đăng nhập"
+            :disabled="!!staff._id" />
           <ErrorMessage name="Username" class="text-danger small" />
         </div>
         <div class="col-md-6">
-          <label for="Password" class="form-label small fw-bold text-secondary"
-            >Mật khẩu</label
-          >
-          <Field
-            id="Password"
-            name="Password"
-            type="password"
-            class="form-control"
-            placeholder="Nhập mật khẩu"
-          />
+          <label for="Password" class="form-label small fw-bold text-secondary">Mật khẩu</label>
+          <Field id="Password" name="Password" type="password" class="form-control" placeholder="Nhập mật khẩu" />
           <ErrorMessage name="Password" class="text-danger small" />
         </div>
       </div>
 
       <div class="mb-3">
-        <label for="HoTenNV" class="form-label small fw-bold text-secondary"
-          >Họ và tên</label
-        >
-        <Field
-          id="HoTenNV"
-          name="HoTenNV"
-          type="text"
-          class="form-control"
-          placeholder="Nhập họ tên nhân viên"
-        />
+        <label for="HoTenNV" class="form-label small fw-bold text-secondary">Họ và tên</label>
+        <Field id="HoTenNV" name="HoTenNV" type="text" class="form-control" placeholder="Nhập họ tên nhân viên" />
         <ErrorMessage name="HoTenNV" class="text-danger small" />
       </div>
 
       <div class="row mb-3">
         <div class="col-md-6">
-          <label for="ChucVu" class="form-label small fw-bold text-secondary"
-            >Chức vụ</label
-          >
-          <Field
-            as="select"
-            id="ChucVu"
-            name="ChucVu"
-            class="form-select"
-            placeholder="VD: Nhân viên kho, Quản lý..."
-          >
+          <label for="ChucVu" class="form-label small fw-bold text-secondary">Chức vụ</label>
+          <Field as="select" id="ChucVu" name="ChucVu" class="form-select" placeholder="VD: Nhân viên kho, Quản lý...">
             <option value="" disabled>-- Chọn chức vụ --</option>
             <option v-for="role in roles" :key="role" :value="role">
               {{ role }}
@@ -71,44 +35,23 @@
           <ErrorMessage name="ChucVu" class="text-danger small" />
         </div>
         <div class="col-md-6">
-          <label
-            for="SoDienThoai"
-            class="form-label small fw-bold text-secondary"
-            >Số điện thoại</label
-          >
-          <Field
-            id="SoDienThoai"
-            name="SoDienThoai"
-            type="text"
-            class="form-control"
-          />
+          <label for="SoDienThoai" class="form-label small fw-bold text-secondary">Số điện thoại</label>
+          <Field id="SoDienThoai" name="SoDienThoai" type="text" class="form-control" />
           <ErrorMessage name="SoDienThoai" class="text-danger small" />
         </div>
       </div>
 
       <div class="mb-3">
-        <label for="DiaChi" class="form-label small fw-bold text-secondary"
-          >Địa chỉ</label
-        >
-        <Field
-          id="DiaChi"
-          name="DiaChi"
-          type="text"
-          class="form-control"
-          placeholder="Nhập địa chỉ nơi ở"
-        />
+        <label for="DiaChi" class="form-label small fw-bold text-secondary">Địa chỉ</label>
+        <Field id="DiaChi" name="DiaChi" type="text" class="form-control" placeholder="Nhập địa chỉ nơi ở" />
         <ErrorMessage name="DiaChi" class="text-danger small" />
       </div>
 
       <div class="d-flex justify-content-end gap-2">
-        <button
-          type="button"
-          class="btn btn-secondary px-4"
-          @click="cancelEdit"
-        >
+        <button type="button" class="btn btn-secondary px-4 btn-theme-2" @click="cancelEdit">
           Hủy bỏ
         </button>
-        <button type="submit" class="btn btn-primary fw-bold px-4">
+        <button type="submit" class="btnbg-light-theme fw-bold px-4 btn-theme">
           <i class="fas fa-save me-1"></i> Lưu lại
         </button>
       </div>
@@ -182,7 +125,6 @@ export default {
         });
       }
 
-      // Nếu là chỉnh sửa: Password không bắt buộc (nhập mới validate)
       return staffFormSchema.shape({
         Password: yup
           .string()

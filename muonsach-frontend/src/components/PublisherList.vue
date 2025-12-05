@@ -1,90 +1,69 @@
 <template>
-  <div
-    class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column"
-  >
-    <div class="row mb-4 align-items-center">
+  <div class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column theme-bg">
+
+    <div class="row mb-4 align-items-center header-section">
       <div class="col-md-6">
-        <h2 class="text-primary fw-bold">
-          <i class="fas fa-building me-2"></i>Danh sách Nhà xuất bản (NXB)
+        <h2 class="theme-text-accent fw-bold mb-0">
+          <i class="fas fa-building me-2"></i>Danh sách Nhà xuất bản
         </h2>
       </div>
-      <div class="col-md-6">
-        <SearchField
-          :placeHolder="searchPlaceholder"
-          @update:search-query="updateSearchQuery"
-          @refresh="getAllPublishers"
-        ></SearchField>
+      <div class="col-md-6 mt-3 mt-md-0">
+        <div class="search-wrapper">
+          <SearchField :placeHolder="searchPlaceholder" @update:search-query="updateSearchQuery"
+            @refresh="getAllPublishers"></SearchField>
+        </div>
       </div>
     </div>
 
-    <div v-if="loading" class="text-center py-5">
-      <div class="spinner-border text-primary" role="status"></div>
-      <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+    <div v-if="loading" class="text-center py-5 flex-grow-1 d-flex flex-column justify-content-center">
+      <div class="spinner-border theme-text-accent mx-auto" role="status"></div>
+      <p class="mt-3 theme-text-primary fw-medium">Đang tải dữ liệu NXB...</p>
     </div>
 
-    <div v-else class="main-layout border rounded shadow-sm bg-white">
-      <div class="list-column d-flex flex-column">
-        <div
-          class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar"
-        >
-          <button
-            v-for="pub in filteredPublishers"
-            :key="pub._id"
-            @click="handleSelectPublisher(pub)"
-            class="list-group-item list-group-item-action py-3 border-bottom"
-            :class="{
-              active: selectedPublisher && selectedPublisher._id === pub._id,
-            }"
-          >
+    <div v-else class="main-layout shadow-sm">
+
+      <div class="list-column d-flex flex-column border-end theme-border">
+        <div class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar">
+          <button v-for="pub in filteredPublishers" :key="pub._id" @click="handleSelectPublisher(pub)"
+            class="list-group-item list-group-item-action py-3 px-4"
+            :class="{ active: selectedPublisher && selectedPublisher._id === pub._id }">
             <div class="d-flex justify-content-between align-items-center">
-              <div class="overflow-hidden">
-                <h6 class="mb-1 fw-bold text-truncate">
-                  Tên NXB: {{ pub.TenNXB }}
+              <div class="me-3 overflow-hidden">
+                <h6 class="mb-1 fw-bold text-truncate pub-name">
+                  {{ pub.TenNXB }}
                 </h6>
-                <div class="small text-muted text-truncate">
-                  <i class="fas fa-map-marker-alt me-1"></i>Địa chỉ:
+                <div class="small theme-text-secondary text-truncate">
+                  <i class="fas fa-map-marker-alt me-1 opacity-75"></i>
                   {{ pub.DiaChi }}
                 </div>
               </div>
-              <i class="fas fa-chevron-right text-muted small"></i>
+              <i class="fas fa-chevron-right small theme-icon-subtle"></i>
             </div>
           </button>
-          <div
-            v-if="filteredPublishers.length === 0"
-            class="text-center mx-auto my-auto"
-          >
-            <i class="fas fa-building fa-3x text-muted mb-3 opacity-25"></i>
+
+          <div v-if="filteredPublishers.length === 0" class="text-center mx-auto my-auto py-5 theme-text-secondary">
+            <i class="fas fa-building fa-3x mb-3 opacity-50"></i>
             <p>Không tìm thấy NXB nào.</p>
           </div>
         </div>
       </div>
 
-      <div
-        class="detail-column border-start"
-        :class="{ 'show-mobile': selectedPublisher }"
-      >
-        <div v-if="selectedPublisher" class="h-100 bg-white">
-          <PublisherDetails
-            :publisher="selectedPublisher"
-            @close="handleSelectPublisher({})"
-            @save="handleUpdatePublisher"
-          >
+      <div class="detail-column" :class="{ 'show-mobile': selectedPublisher }">
+        <div v-if="selectedPublisher" class="h-100 detail-content">
+          <PublisherDetails :publisher="selectedPublisher" @close="handleSelectPublisher({})"
+            @save="handleUpdatePublisher">
             <template #actions="{ publisher, enableEdit }">
-              <slot
-                name="actions"
-                :publisher="publisher"
-                :enableEdit="enableEdit"
-              ></slot>
+              <slot name="actions" :publisher="publisher" :enableEdit="enableEdit"></slot>
             </template>
           </PublisherDetails>
         </div>
 
-        <div
-          v-else
-          class="h-100 d-flex flex-column align-items-center justify-content-center bg-light text-muted"
-        >
-          <i class="fas fa-building fa-3x mb-3 opacity-25"></i>
-          <p>Chọn Nhà Xuất Bản để xem chi tiết</p>
+        <div v-else
+          class="h-100 d-flex flex-column align-items-center justify-content-center theme-bg-subtle text-muted">
+          <div class="empty-selection-icon mb-3">
+            <i class="fas fa-city fa-4x theme-text-light"></i>
+          </div>
+          <p class="theme-text-secondary fw-medium">Chọn Nhà Xuất Bản để xem chi tiết</p>
         </div>
       </div>
     </div>

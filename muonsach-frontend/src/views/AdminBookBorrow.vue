@@ -1,47 +1,31 @@
 <template>
-  <div class="page container py-4">
-    <h2 class="mb-4 text-primary fw-bold">Quản Lý Mượn Trả Sách</h2>
+  <div class="homw-wrapper">
+    <div class="page container py-4">
+      <h2 class="mb-4 fw-bold theme-text">Quản Lý Mượn Trả Sách</h2>
 
-    <BookBorrowList
-      :borrows="borrows"
-      :isAdmin="true"
-      @refresh="fetchAllBorrows"
-    >
-      <template #actions="{ item }">
-        <div
-          class="d-flex flex-column gap-2 flex-md-row justify-content-end"
-          v-if="item.TrangThai === 'Chờ duyệt'"
-        >
-          <button
-            class="btn btn-icon btn-light-success"
-            @click="handleApprove(item)"
-            title="Duyệt"
-          >
-            <i class="fas fa-check"></i>
-          </button>
-          <button
-            class="btn btn-icon btn-light-danger"
-            @click="handleReject(item)"
-            title="Từ chối"
-          >
-            <i class="fas fa-times"></i>
-          </button>
-        </div>
+      <BookBorrowList :borrows="borrows" :isAdmin="true" @refresh="fetchAllBorrows">
+        <template #actions="{ item }">
+          <div class="d-flex flex-column gap-2 flex-md-row justify-content-end" v-if="item.TrangThai === 'Chờ duyệt'">
+            <button class="btn btn-icon btn-light-success" @click="handleApprove(item)" title="Duyệt">
+              <i class="fas fa-check"></i>
+            </button>
+            <button class="btn btn-icon btn-light-danger" @click="handleReject(item)" title="Từ chối">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
 
-        <div v-else-if="item.TrangThai === 'Đang mượn'">
-          <button
-            class="btn btn-sm btn-primary px-3 rounded-pill shadow-sm"
-            @click="handleReturn(item)"
-          >
-            <i class="fas fa-undo me-1"></i> Trả sách
-          </button>
-        </div>
+          <div v-else-if="item.TrangThai === 'Đang mượn'">
+            <button class="btn btn-sm theme-bg text-white px-3 rounded-pill shadow-sm" @click="handleReturn(item)">
+              <i class="fas fa-undo me-1"></i> Trả sách
+            </button>
+          </div>
 
-        <span v-else class="text-muted opacity-50">
-          <i class="fas fa-lock"></i>
-        </span>
-      </template>
-    </BookBorrowList>
+          <span v-else class="text-muted opacity-50">
+            <i class="fas fa-lock"></i>
+          </span>
+        </template>
+      </BookBorrowList>
+    </div>
   </div>
 </template>
 
@@ -110,4 +94,5 @@ export default {
 
 <style scoped>
 @import "@/assets/css/book-borrow-list.css";
+@import "@/assets/css/app.css";
 </style>

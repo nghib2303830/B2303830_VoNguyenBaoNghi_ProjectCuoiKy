@@ -1,14 +1,12 @@
 <template>
-  <div class="container pt-2">
-    <h2 class="text-center text-uppercase text-primary fw-bold mb-4">
-      Thêm nhân viên mới
-    </h2>
-    <div class="bg-white p-4 rounded shadow-sm mt-3">
-      <StaffEditForm
-        @save-changes="createStaff"
-        @cancel-edit="cancelEdit"
-        :staff="newStaff"
-      ></StaffEditForm>
+  <div class="home-wrapper">
+    <div class="container pt-2">
+      <h2 class="text-center text-uppercase theme-text fw-bold mb-4">
+        Thêm nhân viên mới
+      </h2>
+      <div class="home-wrapper p-4 rounded shadow-sm mt-3">
+        <StaffEditForm @save-changes="createStaff" @cancel-edit="cancelEdit" :staff="newStaff"></StaffEditForm>
+      </div>
     </div>
   </div>
 </template>
@@ -51,3 +49,7 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+@import "@/assets/css/app.css";
+</style>

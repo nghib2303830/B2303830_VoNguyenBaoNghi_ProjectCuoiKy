@@ -1,101 +1,80 @@
 <template>
-  <div
-    class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column"
-  >
-    <div class="row mb-4 align-items-center">
+  <div class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column theme-bg">
+
+    <div class="row mb-4 align-items-center header-section">
       <div class="col-md-6">
-        <h2 class="text-primary fw-bold">
+        <h2 class="theme-text-accent fw-bold mb-0">
           <i class="fas fa-users-cog me-2"></i>Danh sách nhân viên
         </h2>
       </div>
-      <div class="col-md-6">
-        <SearchField
-          :placeHolder="searchPlaceholder"
-          @update:search-query="updateSearchQuery"
-          @refresh="getAllStaffs"
-        ></SearchField>
+      <div class="col-md-6 mt-3 mt-md-0">
+        <div class="search-wrapper">
+          <SearchField :placeHolder="searchPlaceholder" @update:search-query="updateSearchQuery"
+            @refresh="getAllStaffs"></SearchField>
+        </div>
       </div>
     </div>
 
-    <div v-if="loading" class="text-center py-5">
-      <div class="spinner-border text-primary" role="status"></div>
-      <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+    <div v-if="loading" class="text-center py-5 flex-grow-1 d-flex flex-column justify-content-center">
+      <div class="spinner-border theme-text-accent mx-auto" role="status"></div>
+      <p class="mt-3 theme-text-primary fw-medium">Đang tải dữ liệu nhân viên...</p>
     </div>
 
-    <div v-else class="main-layout border rounded shadow-sm bg-white">
-      <div class="list-column d-flex flex-column">
-        <div
-          class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar"
-        >
-          <button
-            v-for="staff in filteredStaffs"
-            :key="staff._id"
-            @click="handleSelectStaff(staff)"
-            class="list-group-item list-group-item-action py-3 border-bottom"
-            :class="{
-              active: selectedStaff && selectedStaff._id === staff._id,
-            }"
-          >
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="me-3 overflow-hidden">
-                <h6 class="mb-1 fw-bold text-truncate">
-                  Tên nhân viên: {{ staff.HoTenNV }}
-                </h6>
+    <div v-else class="main-layout shadow-sm">
 
-                <div class="small text-muted d-flex flex-column">
-                  <span
-                    ><i class="fas fa-user-tag me-1"></i
-                    >{{ staff.ChucVu }}</span
-                  >
-                  <span
-                    ><i class="fas fa-phone me-1"></i
-                    >{{ staff.SoDienThoai }}</span
-                  >
+      <div class="list-column d-flex flex-column border-end theme-border">
+        <div class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar">
+          <button v-for="staff in filteredStaffs" :key="staff._id" @click="handleSelectStaff(staff)"
+            class="list-group-item list-group-item-action py-3 px-4"
+            :class="{ active: selectedStaff && selectedStaff._id === staff._id }">
+            <div class="d-flex justify-content-between align-items-start">
+
+              <div class="me-3 overflow-hidden flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h6 class="mb-0 fw-bold text-truncate staff-name">
+                    {{ staff.HoTenNV }}
+                  </h6>
+                  <small class="theme-text-secondary fst-italic ms-2 opacity-75">
+                    @{{ staff.Username }}
+                  </small>
+                </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-2 mt-2">
+                  <span class="badge rounded-pill fw-normal badge-role">
+                    <i class="fas fa-user-tag me-1"></i>{{ staff.ChucVu }}
+                  </span>
+
+                  <span class="small theme-text-secondary ms-1">
+                    <i class="fas fa-phone me-1 opacity-50"></i>{{ staff.SoDienThoai }}
+                  </span>
                 </div>
               </div>
-              <small class="text-muted mb-auto fst-italic"
-                >@{{ staff.Username }}</small
-              >
+
             </div>
           </button>
 
-          <div
-            v-if="filteredStaffs.length === 0"
-            class="text-center mx-auto my-auto"
-          >
-            <i class="fas fa-user-slash fa-3x text-muted mb-3"></i>
+          <div v-if="filteredStaffs.length === 0" class="text-center mx-auto my-auto py-5 theme-text-secondary">
+            <i class="fas fa-user-slash fa-3x mb-3 opacity-50"></i>
             <p>Không tìm thấy nhân viên nào.</p>
           </div>
         </div>
       </div>
 
-      <div
-        class="detail-column border-start"
-        :class="{ 'show-mobile': selectedStaff }"
-      >
-        <div v-if="selectedStaff" class="h-100 bg-white">
-          <StaffDetails
-            :staff="selectedStaff"
-            @close="handleSelectStaff({})"
-            @save="handleUpdateStaff"
-          >
+      <div class="detail-column" :class="{ 'show-mobile': selectedStaff }">
+        <div v-if="selectedStaff" class="h-100 detail-content">
+          <StaffDetails :staff="selectedStaff" @close="handleSelectStaff({})" @save="handleUpdateStaff">
             <template #actions="{ staff, enableEdit }">
-              <slot
-                name="actions"
-                :staff="staff"
-                :enableEdit="enableEdit"
-              ></slot>
+              <slot name="actions" :staff="staff" :enableEdit="enableEdit"></slot>
             </template>
           </StaffDetails>
-          >
         </div>
 
-        <div
-          v-else
-          class="h-100 d-flex flex-column align-items-center justify-content-center bg-light text-muted"
-        >
-          <i class="fas fa-users fa-3x mb-3 opacity-25"></i>
-          <p>Chọn nhân viên để xem chi tiết</p>
+        <div v-else
+          class="h-100 d-flex flex-column align-items-center justify-content-center theme-bg-subtle text-muted">
+          <div class="empty-selection-icon mb-3">
+            <i class="fas fa-users-cog fa-4x theme-text-light"></i>
+          </div>
+          <p class="theme-text-secondary fw-medium">Chọn nhân viên để xem chi tiết</p>
         </div>
       </div>
     </div>

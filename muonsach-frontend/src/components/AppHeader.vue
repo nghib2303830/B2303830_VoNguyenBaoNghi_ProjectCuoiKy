@@ -133,7 +133,6 @@ export default {
   },
   computed: {},
   watch: {
-    // theo dõi route thay đổi
     $route() {
       this.checkLogin();
       this.closeMenu();

@@ -1,100 +1,73 @@
 <template>
-  <div
-    class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column"
-  >
-    <div class="row mb-4 align-items-center">
+  <div class="page p-3 container-fluid p-0 fixed-page-height d-flex flex-column theme-bg">
+    <div class="row mb-4 align-items-center header-section">
       <div class="col-md-6">
-        <h2 class="text-primary fw-bold">
+        <h2 class="theme-text-accent fw-bold mb-0">
           <i class="fas fa-book-open me-2"></i>Danh sách các quyển sách
         </h2>
       </div>
-      <div class="col-md-6">
-        <SearchField
-          :placeHolder="searchPlaceholder"
-          @update:search-query="updateSearchQuery"
-          @refresh="getAllBooks"
-        ></SearchField>
+      <div class="col-md-6 mt-3 mt-md-0">
+        <div class="search-wrapper">
+          <SearchField :placeHolder="searchPlaceholder" @update:search-query="updateSearchQuery" @refresh="getAllBooks">
+          </SearchField>
+        </div>
       </div>
     </div>
 
-    <!-- // loading // -->
-    <div v-if="loading" class="text-center py-5">
-      <div class="spinner-border text-primary" role="status"></div>
-      <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+    <div v-if="loading" class="text-center py-5 flex-grow-1 d-flex flex-column justify-content-center">
+      <div class="spinner-border theme-text-accent mx-auto" role="status"></div>
+      <p class="mt-3 theme-text-primary fw-medium">Đang tải dữ liệu...</p>
     </div>
 
-    <!-- // show ds sách // -->
+    <div v-else class="main-layout shadow-sm">
 
-    <div v-else class="main-layout border rounded shadow-sm bg-white">
-      <div class="list-column d-flex flex-column">
-        <div
-          class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar"
-        >
-          <button
-            v-for="book in filteredBooks"
-            :key="book._id"
-            @click="handleSelectBook(book)"
-            class="list-group-item list-group-item-action py-3 border-bottom"
-            :class="{ active: selectedBook && selectedBook._id === book._id }"
-          >
+      <div class="list-column d-flex flex-column border-end theme-border">
+        <div class="list-group list-group-flush flex-grow-1 overflow-auto custom-scrollbar">
+          <button v-for="book in filteredBooks" :key="book._id" @click="handleSelectBook(book)"
+            class="list-group-item list-group-item-action py-3 px-4"
+            :class="{ active: selectedBook && selectedBook._id === book._id }">
             <div class="d-flex justify-content-between align-items-center">
               <div class="me-3 overflow-hidden">
-                <h6 class="mb-1 fw-bold text-truncate">
-                  Sách: {{ book.TenSach }}
+                <h6 class="mb-1 fw-bold text-truncate book-title">
+                  {{ book.TenSach }}
                 </h6>
-                <div class="small text-muted d-flex flex-column">
-                  <span>Tác giả: {{ book.TacGia }}</span>
-                  <span>Nhà xuất bản: {{ book.nxb_info?.TenNXB }}</span>
+                <div class="small theme-text-secondary d-flex flex-column">
+                  <span><i class="fas fa-pen-nib me-1"></i> {{ book.TacGia }}</span>
+                  <span><i class="fas fa-building me-1"></i> {{ book.nxb_info?.TenNXB }}</span>
                 </div>
               </div>
-              <span
-                class="badge rounded-pill bg-light text-dark border text-nowrap"
-              >
+              <span class="badge theme-badge rounded-pill text-nowrap">
                 SL: {{ book.SoQuyen }}
               </span>
             </div>
           </button>
-          <div
-            v-if="filteredBooks.length === 0"
-            class="text-center mx-auto my-auto"
-          >
-            <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+
+          <div v-if="filteredBooks.length === 0" class="text-center mx-auto my-auto py-5 theme-text-secondary">
+            <i class="fas fa-box-open fa-3x mb-3 opacity-50"></i>
             <p>Không tìm thấy sách nào phù hợp.</p>
           </div>
         </div>
       </div>
 
-      <div
-        class="detail-column border-start"
-        :class="{ 'show-mobile': selectedBook }"
-      >
-        <div v-if="selectedBook" class="h-100 bg-white">
-          <BookDetails
-            :book="selectedBook"
-            @close="handleSelectBook({})"
-            @save="handleUpdateBook"
-            @delete="handleDeleteBook"
-          >
+      <div class="detail-column" :class="{ 'show-mobile': selectedBook }">
+        <div v-if="selectedBook" class="h-100 detail-content">
+          <BookDetails :book="selectedBook" @close="handleSelectBook({})" @save="handleUpdateBook"
+            @delete="handleDeleteBook">
             <template #actions="{ book, enableEdit }">
               <slot name="actions" :book="book" :enableEdit="enableEdit"></slot>
             </template>
           </BookDetails>
         </div>
 
-        <div
-          v-else
-          class="h-100 d-flex flex-column align-items-center justify-content-center bg-light text-muted"
-        >
-          <i class="fas fa-book-open fa-3x mb-3 opacity-25"></i>
-          <p>Chọn sách để xem thông tin chi tiết</p>
+        <div v-else
+          class="h-100 d-flex flex-column align-items-center justify-content-center theme-bg-subtle text-muted">
+          <div class="empty-selection-icon mb-3">
+            <i class="fas fa-book-reader fa-4x theme-text-light"></i>
+          </div>
+          <p class="theme-text-secondary fw-medium">Chọn sách để xem thông tin chi tiết</p>
         </div>
       </div>
     </div>
-
-    <div
-      v-if="!loading && filteredBooks.length === 0"
-      class="text-center py-5"
-    ></div>
   </div>
 </template>
 
@@ -131,7 +104,7 @@ export default {
   },
   watch: {
     "$route.params.id": {
-      immediate: true, // Chạy ngay lập tức khi component được load
+      immediate: true,
       handler(newId) {
         this.syncSelectedBook(newId);
       },
@@ -158,7 +131,6 @@ export default {
     },
     syncSelectedBook(bookId) {
       if (bookId && this.books.length > 0) {
-        // Tìm sách trong list đã load
         const foundBook = this.books.find((b) => b._id === bookId);
         this.selectedBook = foundBook || null;
       } else {
@@ -180,7 +152,6 @@ export default {
       this.$emit("select-book", this.selectedBook);
     },
     handleUpdateBook(updatedBookData) {
-      // Báo cáo: "Sếp Admin ơi, có người muốn sửa sách này!"
       this.$emit("request-update", updatedBookData);
     },
   },

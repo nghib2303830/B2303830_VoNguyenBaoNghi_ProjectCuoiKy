@@ -61,7 +61,6 @@ export function isStaff() {
 export async function isReaderUsernameAvailable(username) {
   const module = await import("@/services/reader.service");
   const ReaderService = module.default;
-  // 2. Nếu không có username, coi như hợp lệ (để rule 'required' lo việc bắt lỗi trống)
   if (!username || username.trim().length === 0) return true;
   try {
     const response = await ReaderService.checkUsername({ Username: username });

@@ -1,13 +1,11 @@
 <template>
-  <div class="container pt-2">
-    <h2 class="text-center text-uppercase text-primary fw-bold mb-4">
-      Thêm sách mới
-    </h2>
-    <BookEditForm
-      @save-changes="saveChanges"
-      @cancel-edit="cancelEdit"
-      :book="book"
-    ></BookEditForm>
+  <div class="home-wrapper">
+    <div class="container pt-2">
+      <h2 class="text-center text-uppercase theme-text fw-bold mb-4">
+        Thêm sách mới
+      </h2>
+      <BookEditForm @save-changes="saveChanges" @cancel-edit="cancelEdit" :book="book"></BookEditForm>
+    </div>
   </div>
 </template>
 
@@ -47,3 +45,7 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+@import "@/assets/css/app.css";
+</style>

@@ -20,8 +20,7 @@
           <div
             class="student-card p-4 rounded-3 shadow-sm d-flex align-items-center justify-content-center justify-content-md-start">
             <div class="icon-box me-4">
-              <img src="../assets/image/fe2c910374692473a7f325259895a8fe.jpg" alt="Avatar"
-                class="student-avatar rounded-circle" />
+              <img src="../assets/image/app-footer.jpg" alt="Avatar" class="student-avatar rounded-circle" />
             </div>
             <div class="text-start">
               <p class="mb-1 text-uppercase small ls-1">Thực hiện bởi</p>
